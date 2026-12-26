@@ -1,7 +1,7 @@
 Title: Small Fusion Systems
 Date: 2026-02-08
 Order: 3
-Summary: A catalogue of more than 6,100 saturated fusion systems on small *p*-groups, and the MAGMA package that most of them come from. The package is a refactored and extended version of the one by Chris Parker and Jason Semeraro.
+Summary: A catalogue of more than 6,300 saturated fusion systems on small *p*-groups, and the MAGMA package that most of them come from. The package is a refactored and extended version of the one by Chris Parker and Jason Semeraro.
 Picture: code/fusion-systems-library.svg
 Picture_alt: A grid of how many fusion systems the library has for groups of order p to the n. For p = 2, n runs from 3 to 10, with the most, 500, at n = 7. For p = 3, n runs from 3 to 9, with the most, 1,318, at n = 6. For p = 5, n runs from 3 to 8, with the most, 419, at n = 5. For p = 7, n runs from 3 to 6, with the most, 194, at n = 6.
 Number: 5,937 = fusion systems in the library, counted by the order of the group
@@ -15,7 +15,7 @@ Facts: Catalogue = <a href="/fusion-catalogue/">Small Fusion Systems</a>; Librar
 
 The [catalogue](/fusion-catalogue/) has a page for each fusion system: its essential subgroups, whether it comes from a finite group, and the papers that describe it. You can search and filter them, download the data, or load any of them into GAP. The [Maths page](/maths/) says what fusion systems are.
 
-It covers the 5,937 fusion systems in the library of my MAGMA package and 230 more that were added later. It isn't a classification. For most orders only some of the groups have been searched, and the catalogue says which.
+It covers the 5,937 fusion systems in the library of my MAGMA package and 420 more that were added later. It isn't a classification. For most orders only some of the groups have been searched, and the catalogue says which.
 
 ## The library
 
