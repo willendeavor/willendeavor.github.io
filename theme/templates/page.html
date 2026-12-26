@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title | striptags }} | {{ SITENAME }}{% endblock %}
+{% block description %}{{ page.content | striptags | truncate(200) | e }}{% endblock %}
+{% block share %}{{ page.picture or "home/share.jpg" }}{% endblock %}
+{% block content %}
+{% if page.picture %}
+<article class="beside">
+  <div>
+    <h1>{{ page.title }}</h1>
+    {% if page.updated %}<p class="soft updated">{{ page.updated }}</p>{% endif %}
+    <div class="{{ 'large' if page.updated else 'text' }}">{{ page.content }}</div>
+    {% if page.slug == "about" %}
+    <h2>Contact</h2>
+    <p>{% if CONTACT_EMAIL %}<a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a><br>{% endif %}<a href="{{ GITHUB_URL }}">{{ GITHUB_URL | replace("https://", "") }}</a></p>
+    {% endif %}
+  </div>
+  <img{% if page.picture_fade %} class="faded"{% endif %} src="{{ SITEURL }}/images/{{ page.picture }}" alt="{{ page.picture_alt }}">
+</article>
+{% else %}
+<article class="plain">
+  <h1>{{ page.title }}</h1>
+  <div class="text">{{ page.content }}</div>
+</article>
+{% endif %}
+{% endblock %}

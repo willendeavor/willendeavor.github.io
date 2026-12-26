@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="{{ DEFAULT_LANG }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#08090c">
+  <title>{% block title %}{{ SITENAME }}{% endblock %}</title>
+  {% set address = output_file.replace('\\', '/') %}
+  <meta name="description" content="{% block description %}{% endblock %}">
+  {# What a link to the page shows when it's shared #}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ SITENAME }}">
+  <meta property="og:title" content="{{ self.title() }}">
+  <meta property="og:description" content="{{ self.description() }}">
+  <meta property="og:url" content="{{ SITEURL }}/{{ address | replace('index.html', '') }}">
+  <meta property="og:image" content="{{ SITEURL }}/images/{% block share %}home/share.jpg{% endblock %}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/icon.svg">
+  <link rel="apple-touch-icon" href="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/icon-180.png">
+  {% block head %}{% endblock %}
+  {# Fades one page into the next. In the stylesheet, the browser sometimes checked for this before it had loaded. #}
+  <style>@view-transition { navigation: auto; } @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }</style>
+  <link rel="preload" href="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/site.css">
+  <script defer src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/js/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="quiet" href="{{ SITEURL }}/">{{ SITENAME }}</a>
+    <nav aria-label="Main">
+      <ul>
+        {% for label, path in NAV %}
+        {# A section with one write-up and no page of its own to fill links straight to it. #}
+        {% set only = articles | selectattr("category.slug", "equalto", path[:-1]) | list if path == "code/" else [] %}
+        {% set target = only[0].url if only | length == 1 else path %}
+        <li><a class="quiet" href="{{ SITEURL }}/{{ target }}"{% if address.startswith(path) %} aria-current="{{ 'page' if address == target ~ 'index.html' else 'true' }}"{% endif %}>{{ label }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <ul>
+      {% if CONTACT_EMAIL %}<li><a href="mailto:{{ CONTACT_EMAIL }}">Email</a></li>{% endif %}
+      <li><a href="{{ GITHUB_URL }}">GitHub</a></li>
+      <li><a href="{{ SITEURL }}/licence/">Licence</a></li>
+      <li><a href="{{ SITEURL }}/privacy/">Privacy</a></li>
+    </ul>
+  </footer>
+  {% if GOATCOUNTER %}
+  <script data-goatcounter="https://{{ GOATCOUNTER }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  {% endif %}
+</body>
+</html>

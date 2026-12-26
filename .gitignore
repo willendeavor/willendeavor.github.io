@@ -1,0 +1,13 @@
+# Python
+.venv/
+__pycache__/
+
+# Pelican build output
+output/
+
+# Claude Code settings for this PC
+.claude/
+
+# LaTeX leftovers
+tools/diagrams/*
+!tools/diagrams/*.tex

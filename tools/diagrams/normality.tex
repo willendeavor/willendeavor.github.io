@@ -1,0 +1,77 @@
+\documentclass[dvisvgm,tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+% The proof of Proposition 3.1.8: E is normal in S. Redrawn from my Normality Explorer, first map,
+% with the main path bright and everything else faint.
+\definecolor{txt}{HTML}{ECEBF5}\definecolor{sof}{HTML}{A9ABBC}\definecolor{lin}{HTML}{7C8098}\definecolor{blu}{HTML}{8EA6FF}
+\definecolor{nig}{HTML}{08090C}\usetikzlibrary{backgrounds}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\under}[2]{\begin{tabular}{@{}c@{}}$#1$\\[-1pt]\color{sof}\footnotesize$#2$\end{tabular}}
+\begin{document}
+\begin{tikzpicture}[x=.77cm,y=.7cm,every node/.style={text=txt,inner sep=3.5pt},big/.style={font=\Large},
+  line width=.6pt,sub/.style={draw=lin},quo/.style={draw=lin,dash pattern=on 4pt off 3pt},
+  act/.style={draw=blu,line width=.8pt,line cap=round,dash pattern=on 0pt off 3pt},prf/.style={draw=blu!75!black},
+  main/.style={line width=1.1pt,draw=blu},quiet/.style={text=sof},large/.style={font=\large}]
+% set-up
+\node[big] (F) at (0,0) {$\F$};
+\node[large] (NF) at (-4,-1) {$N_{\F}(E)$};
+\node[large] (SN) at (4,-1) {$S_1\times S_2$};
+\node[big] (M) at (-5.4,-3) {$M$};
+\node[big] (S) at (5.4,-3) {$S$};
+\node[quiet] (K) at (0,-3) {\under{\langle X^L\rangle=L}{E<X\leq N}};
+% the two normalisers
+\node[quiet] (R) at (-7.8,-5.2) {$R=O_{p,p'}(M)$};
+\node[large] (L) at (-3.3,-5.2) {$L=O^{p'}(M)$};
+\node[large] (D) at (3.3,-5.2) {$D=N_{S_1}(N_1)N_2$};
+\node[quiet] (NN) at (7.8,-5.2) {$N_S(N)$};
+\node[quiet] (tilde) at (-7.8,-7.6) {$M/E\cong\mathrm{Out}_{\F}(E)$};
+\node[quiet] (NL) at (-3.75,-7.6) {$N_L(N)$};
+\node (N) at (0,-7.6) {\begin{tabular}{@{}c@{}}\Large$N$\\[-1pt]\color{sof}\footnotesize$N_S(E)=N_1\times N_2$\end{tabular}};
+\node[quiet] (A) at (4.35,-7.6) {$A=\langle D,N_L(N)\rangle$};
+\node[quiet] (Ni) at (7.8,-7.6) {$N_i=N_{S_i}(E_i)$};
+\node[quiet] (bar) at (-7.8,-9.9) {$\overline{M}=M/R$};
+\node[large] (X) at (-3.3,-9.9) {$N_1E_2$};
+\node[large] (Y) at (3.3,-9.9) {$E_1N_2$};
+\node[quiet] (index) at (7.8,-9.9) {$|N_i:E_i|=p$};
+\node[quiet] (alt) at (-7.5,-12.2) {$\overline{L}\cong\mathrm{Alt}(2p)$};
+\node[draw=blu,rounded corners=3pt] (E) at (0,-12) {\under{\text{\Large$E$}}{O_p(M)}};
+\node[large] (Ea) at (7.3,-12.2) {$E^a=F_1\times E_2$};
+\node[quiet] (U) at (-3.9,-14.2) {$N/E\cong C_p^2$};
+\node[big] (T) at (0,-14.6) {$T$};
+\node[large] (split) at (3.9,-14.2) {$T=T_1\times E_2$};
+\node[large] (core) at (-7.3,-15.7) {$[E,L]\leq T$};
+\node[large] (B) at (7.3,-15.7) {$B=\langle E^a\mid a\in A\rangle$};
+% the ending
+\node[large] (BE) at (0,-16.8) {$B/E$};
+\node[large] (zero) at (-4.6,-18.1) {\under{B=E}{D\leq N\quad\bot}};
+\node[large] (all) at (4.6,-18.1) {\under{B=N}{N\leq N_1E_2\quad\bot}};
+\node[big,text=blu] (end) at (0,-19.6) {$E\unlhd S$};
+% everything else, faint
+\begin{scope}[opacity=.5]
+\draw[sub] (M) -- (R) (L) -- (NL) (S) -- (NN) (NN) -- (D) (bar) -- (alt)
+  (NL) -- (N) (R) to[out=-45,in=178] (-3.6,-8.75) to[out=-2,in=112] (E) (N) to[out=25,in=155] (Ni) (X) to[out=-5,in=112] (B) (E) to[out=-8,in=130] (B);
+\draw[quo] (M) to[bend left=15] (tilde) (tilde) -- (bar) (N) to[bend left=10] (U) (L) to[out=-125,in=72] (alt);
+\draw[act] (D) -- (A) (A) -- (Ea) (NL) to[bend right=15] (U) (NL) to[out=40,in=140] (A) (D) to[out=-128,in=62] (T)
+  (L) to[out=-52,in=118] (T);
+\draw[prf] (Ni) -- (index) (index) -- (Y) (U) -- (BE) (alt) -- (U) (alt) -- (NL)
+  (alt) -- (core) (K) -- (L) (K) -- (N) (E) to[out=188,in=62] (core);
+\end{scope}
+% the main path
+\draw[sub,main,draw=sof] (M) -- (L) (L) -- (N) (D) -- (N) (N) -- (X) (N) -- (Y)
+  (X) -- (E) (Y) -- (E) (E) -- (T);
+\draw[quo,main] (B) to[bend left=12] (BE);
+\draw[prf,main] (F) -- (NF) (F) -- (SN) (NF) -- (M) (SN) -- (S) (T) -- (split)
+  (split) -- (Ea) (Ea) -- (B) (core) -- (T) (BE) -- (zero) (BE) -- (all)
+  (zero) -- (end) (all) -- (end);
+% key
+\begin{scope}[every node/.style={text=sof,anchor=west,font=\small,inner sep=4pt}]
+\draw[sub] (-7.6,-21.4)--++(1.1,0) node{subgroup};
+\draw[quo] (-3.5,-21.4)--++(1.1,0) node{quotient};
+\draw[act] (.6,-21.4)--++(1.1,0) node{action};
+\draw[prf] (4.3,-21.4)--++(1.1,0) node{proof step};
+\end{scope}
+% the page's own colour, so the file is readable when opened by itself
+\begin{scope}[on background layer]
+\fill[nig] (current bounding box.south west) rectangle (current bounding box.north east);
+\end{scope}
+\end{tikzpicture}
+\end{document}

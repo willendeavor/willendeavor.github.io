@@ -1,0 +1,19 @@
+\documentclass[dvisvgm,tikz,border=6pt]{standalone}
+\usepackage{amsmath}
+\definecolor{txt}{HTML}{ECEBF5}\definecolor{lin}{HTML}{6B6F85}\definecolor{blu}{HTML}{8EA6FF}
+\begin{document}
+\begin{tikzpicture}[x=1.75cm,y=1.5cm,every node/.style={text=txt,inner sep=5pt},line width=.7pt]
+\node (S) at (0,4) {$S_1\times S_2$};
+\node[text=blu] (SE) at (-1,3) {$S_1\times E_2$};
+\node[text=blu] (ES) at (1,3) {$E_1\times S_2$};
+\node (A) at (-2,2) {$S_1$};
+\node[draw=blu,rounded corners=3pt] (EE) at (0,2) {$E_1\times E_2$};
+\node (B) at (2,2) {$S_2$};
+\node (E1) at (-1,1) {$E_1$};
+\node (E2) at (1,1) {$E_2$};
+\node (O) at (0,0) {$1$};
+\begin{scope}[draw=lin]
+\draw (S)--(SE) (S)--(ES) (SE)--(A) (SE)--(EE) (ES)--(EE) (ES)--(B) (A)--(E1) (EE)--(E1) (EE)--(E2) (B)--(E2) (E1)--(O) (E2)--(O);
+\end{scope}
+\end{tikzpicture}
+\end{document}

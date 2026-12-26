@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "_macros.html" import banner %}
+{% set pieces = articles | selectattr("category.slug", "equalto", "calligraphy") | list %}
+{% set newest = pieces[0] %}
+{# The newest piece already fills the width further down, so the list shows a different one. #}
+{% set featured = pieces | selectattr("slug", "equalto", page.featured) | first %}
+{% set thesis = articles | selectattr("kind", "defined") | selectattr("kind", "equalto", "thesis") | list %}
+{% set works = [(featured.title, featured.url, "Calligraphy", "calligraphy/" ~ featured.image ~ "-thumb.jpg")] %}
+{% for project in articles | selectattr("category.slug", "equalto", "code") | sort(attribute="order") %}{% set _ = works.append((project.title, project.url, "Code", project.preview or project.picture)) %}{% endfor %}
+{% for item in thesis %}{% set _ = works.append((item.title, item.url, "Maths", item.preview or item.picture)) %}{% endfor %}
+{% set _ = works.append(("Guideline sheets", "resources/", "Resources", "resources/sheet.svg")) %}
+{% block description %}{{ page.content | striptags | truncate(200) | e }}{% endblock %}
+{% block content %}
+<section class="opening">
+  <img class="frame" src="{{ SITEURL }}/images/home/border.svg" width="3676" height="1900" alt="A vine border of blue and red leaves and gold buds, running across the top and down the left">
+  <h1>{{ SITENAME }}</h1>
+  <div class="lead">{{ page.content }}</div>
+</section>
+<section class="works">
+  <ul>
+    {% for title, url, section, picture in works %}
+    <li><a class="quiet" href="{{ SITEURL }}/{{ url }}" data-preview="{{ loop.index0 }}"><span class="work-title">{{ title }}</span> <span class="soft">{{ section }}</span></a></li>
+    {% endfor %}
+  </ul>
+  <div class="previews" aria-hidden="true">
+    {% for title, url, section, picture in works %}
+    <img src="{{ SITEURL }}/images/{{ picture }}" alt=""{% if not loop.first %} hidden{% endif %}>
+    {% endfor %}
+  </div>
+</section>
+<section class="latest">
+  {{ banner(newest, SITEURL) }}
+  <div class="caption"><h2><a class="quiet" href="{{ SITEURL }}/{{ newest.url }}">{{ newest.title }}</a></h2> <a href="{{ SITEURL }}/calligraphy/">All pieces</a></div>
+</section>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% from "_macros.html" import rows %}
+{% block title %}{{ page.title }} | {{ SITENAME }}{% endblock %}
+{% block description %}{{ page.summary | striptags | truncate(200) | e }}{% endblock %}
+{% block share %}{{ page.picture }}{% endblock %}
+{% block content %}
+{% set intro, parts = page.content | sections %}
+<img class="hero desk" src="{{ SITEURL }}/images/{{ page.picture }}" width="2000" height="1000" alt="{{ page.picture_alt }}">
+<section class="top">
+  <h1>{{ page.title }}</h1>
+  <div class="lead">{{ page.summary }}</div>
+</section>
+<section class="panel wide">
+  <div>
+    <h2>Guideline generator</h2>
+    <noscript><p>The generator needs JavaScript. The sheets below don't.</p></noscript>
+    <form id="generator" hidden>
+      <label for="script">Script</label>
+      <select id="script" name="script">
+        <option>Italic</option>
+        <option>Foundational</option>
+        <option>Textura</option>
+        <option>Uncial</option>
+      </select>
+      <label for="nib">Nib width: <span id="nib-size">4 mm</span></label>
+      <input id="nib" name="nib" type="range" min="1" max="5" step="0.5" value="4">
+      <label for="way">A4 paper</label>
+      <select id="way" name="way">
+        <option value="portrait">Portrait</option>
+        <option value="landscape">Landscape</option>
+      </select>
+      <p id="sheet-status" class="soft" aria-live="polite"></p>
+      <p class="buttons">
+        <button class="button">Print</button>
+        <button type="button" class="button outline" id="save-sheet">Save as SVG</button>
+      </p>
+    </form>
+  </div>
+  <div id="sheet"></div>
+</section>
+{{ intro }}
+<div class="rows">{{ rows(parts) }}</div>
+<script type="module" src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/js/generator.js"></script>
+{% endblock %}

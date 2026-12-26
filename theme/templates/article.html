@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% from "_macros.html" import rows %}
+{% block title %}{{ article.title | striptags }} | {{ SITENAME }}{% endblock %}
+{% block description %}{{ (article.summary if article.category.slug == "code" else article.content) | striptags | truncate(200) | e }}{% endblock %}
+{% block share %}{{ "calligraphy/" ~ article.image ~ ".jpg" if article.image else article.share or article.picture }}{% endblock %}
+{% block content %}
+{% if article.category.slug == "calligraphy" %}
+{% set pieces = articles | selectattr("category.slug", "equalto", "calligraphy") | list %}
+<article>
+  <div class="piece">
+    <button type="button" class="picture" popovertarget="full" aria-label="See the photo full size"><img src="{{ SITEURL }}/images/calligraphy/{{ article.image }}.jpg" alt="{{ article.alt }}"></button>
+    <div>
+      <h1>{{ article.title }}</h1>
+      <div class="text">{{ article.content }}</div>
+      <dl>
+        <div><dt>Year</dt><dd>{{ article.date.year }}</dd></div>
+        <div><dt>Script</dt><dd>{{ article.script }}</dd></div>
+        {% if article.materials %}<div><dt>Materials</dt><dd>{{ article.materials }}</dd></div>{% endif %}
+        {% if article.size %}<div><dt>Size</dt><dd>{{ article.size }}</dd></div>{% endif %}
+      </dl>
+    </div>
+  </div>
+  {% if article.details %}
+  <section class="details">
+    <h2>Details</h2>
+    <div>
+      {% for image, alt in article.details | pairs %}
+      <img src="{{ SITEURL }}/images/calligraphy/{{ image }}.jpg" alt="{{ alt }}" loading="lazy">
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</article>
+<nav class="onward" aria-label="Pieces">
+  <a class="quiet" href="{{ SITEURL }}/calligraphy/">All pieces</a>
+  {% for piece in pieces %}
+  {% if piece.slug == article.slug and not loop.last %}<a class="quiet" href="{{ SITEURL }}/{{ loop.nextitem.url }}">Next: {{ loop.nextitem.title }}</a>{% endif %}
+  {% endfor %}
+</nav>
+<div id="full" class="full" popover>
+  <button type="button" popovertarget="full" popovertargetaction="hide" aria-label="Close the full-size photo"><img src="{{ SITEURL }}/images/calligraphy/{{ article.image }}.jpg" alt=""></button>
+</div>
+{% else %}
+{% set intro, parts = article.content | sections %}
+<article>
+  <header class="top">
+    <h1>{{ article.title }}</h1>
+    <div class="lead">{{ article.summary }}</div>
+  </header>
+  {% if article.picture %}
+  <div class="panel">
+    <img src="{{ SITEURL }}/images/{{ article.picture }}" alt="{{ article.picture_alt }}">
+    {% if article.facts %}
+    <dl>
+      {% for label, value in article.facts | pairs %}
+      <div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
+      {% endfor %}
+    </dl>
+    {% endif %}
+  </div>
+  {% endif %}
+  <div class="intro">{{ intro }}</div>
+  <div class="rows">{{ rows(parts) }}</div>
+</article>
+{% endif %}
+{% endblock %}

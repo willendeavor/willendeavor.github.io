@@ -1,0 +1,24 @@
+\documentclass[dvisvgm,tikz,border=8pt]{standalone}
+\usepackage{amsmath}
+% Every subgroup of S, the group of order 27 and exponent 3, joined where one contains another.
+% Blue: the seven subgroups of order 3 that the fusion system of SL(3,3) treats as the same.
+% The larger one in the middle is the centre. The other six are all the same as each other. E_1 and E_2 are the essential subgroups.
+\definecolor{txt}{HTML}{ECEBF5}\definecolor{sof}{HTML}{A9ABBC}\definecolor{lin}{HTML}{565A6E}\definecolor{blu}{HTML}{8EA6FF}
+\begin{document}
+\begin{tikzpicture}[x=.47cm,y=1.8cm,every node/.style={text=txt,inner sep=4pt},line width=.8pt]
+\node (S) at (0,3) {$S$};
+\node[draw=blu,rounded corners=3pt] (Q1) at (-4.6,2) {$E_1$};
+\node[circle,fill=sof,inner sep=2.2pt] (Q2) at (-1.6,2) {};
+\node[circle,fill=sof,inner sep=2.2pt] (Q3) at (1.6,2) {};
+\node[draw=blu,rounded corners=3pt] (Q4) at (4.6,2) {$E_2$};
+\node[circle,fill=blu,inner sep=3.3pt] (Z) at (0,1) {};
+\node (O) at (0,0) {$1$};
+\foreach \q/\x/\c in {1/-6/blu,1/-5/blu,1/-4/blu,2/-3/txt,2/-2/txt,2/-1/txt,3/1/txt,3/2/txt,3/3/txt,4/4/blu,4/5/blu,4/6/blu}{
+  \node[circle,fill=\c,inner sep=2.6pt] (P) at (\x,1) {};
+  \draw[lin] (Q\q)--(P) (P)--(O);}
+\foreach \q in {1,2,3,4} \draw[lin] (S)--(Q\q);
+\foreach \q in {1,4} \draw[blu] (Q\q)--(Z);
+\foreach \q in {2,3} \draw[lin] (Q\q)--(Z);
+\draw[lin] (Z)--(O);
+\end{tikzpicture}
+\end{document}

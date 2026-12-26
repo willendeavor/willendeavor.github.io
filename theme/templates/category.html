@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% from "_macros.html" import gallery, banner, rows, diagram %}
+{% set section = SECTIONS[category.slug] %}
+{# The gallery's own words are in content/pages/calligraphy-words.md. #}
+{% set words = hidden_pages | selectattr("slug", "equalto", "calligraphy-words") | first %}
+{% block title %}{{ section.title }} | {{ SITENAME }}{% endblock %}
+{% set thesis = articles | selectattr("kind", "defined") | selectattr("kind", "equalto", "thesis") | first %}
+{% if category.slug == "maths" %}
+{% set about, picture = thesis.award ~ ": " ~ thesis.full_title, "maths/share.jpg" %}
+{% elif category.slug == "calligraphy" %}
+{% set about, picture = words.summary, "calligraphy/" ~ articles[0].image ~ ".jpg" %}
+{% else %}
+{% set about, picture = section.intro, articles[0].picture %}
+{% endif %}
+{% block description %}{{ about | striptags | truncate(200) | e }}{% endblock %}
+{% block share %}{{ picture }}{% endblock %}
+{% block content %}
+{% if category.slug == "maths" %}
+<img class="hero" src="{{ SITEURL }}/images/maths/julia.webp" width="2400" height="1100" alt="A Julia set: clusters of pale blue spirals, each made of smaller copies of itself, glowing on black">
+<section class="opening"><h1>{{ section.title }}</h1></section>
+<section class="maths">
+  <div>
+    <h2>{{ thesis.full_title }}</h2>
+    <p class="soft">{{ thesis.award }}</p>
+    <div class="text">{{ thesis.content }}</div>
+    {% if thesis.pdf or thesis.university_copy %}
+    <p class="buttons">
+      {% if thesis.pdf %}<a class="button" href="{{ SITEURL }}/pdfs/{{ thesis.pdf }}">Read the thesis (PDF)</a>{% endif %}
+      {% if thesis.university_copy %}<a class="button outline" href="{{ thesis.university_copy }}">University copy</a>{% endif %}
+    </p>
+    {% endif %}
+  </div>
+  {{ diagram(thesis, SITEURL) }}
+</section>
+<section class="cite">
+  <h2>Cite the thesis</h2>
+  <p id="citation">{{ thesis.citation }}</p>
+  <button type="button" class="button outline" data-copy="citation" hidden>Copy citation</button>
+</section>
+{% for project in articles if project.kind == "masters" %}
+<div class="rows">
+  <section class="row">
+    <div class="side"><h2>{{ project.full_title }}</h2><p class="soft">{{ project.award }}</p>{{ diagram(project, SITEURL) }}</div>
+    <div class="text">
+      {{ project.content }}
+      {% if project.pdf %}<p class="buttons"><a class="button outline" href="{{ SITEURL }}/pdfs/{{ project.pdf }}">Read the project (PDF)</a></p>{% endif %}
+    </div>
+  </section>
+</div>
+{% endfor %}
+{% set notes = articles | selectattr("kind", "equalto", "note") | list %}
+{% if notes %}
+<section class="notes">
+  <div class="caption"><h2>Papers and notes</h2>{% if notes | selectattr("pdf") | list %} <p class="soft">Free to share and build on, with credit (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</p>{% endif %}</div>
+  <ul>
+    {% for note in notes %}
+    <li>
+      <div><h3>{{ note.title }}</h3>{{ note.summary }}</div>
+      <span>{{ note.progress }}</span>
+      <span>{% if note.pdf %}<a href="{{ SITEURL }}/pdfs/{{ note.pdf }}" aria-label="{{ note.title }} (PDF)">PDF</a>{% endif %}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% else %}
+<section class="top">
+  <h1>{{ section.title }}</h1>
+  <div class="lead">{{ words.summary if category.slug == "calligraphy" else section.intro }}</div>
+</section>
+{% if category.slug == "calligraphy" %}
+<section class="latest">
+  {{ banner(articles[0], SITEURL) }}
+  <div class="caption"><h2><a class="quiet" href="{{ SITEURL }}/{{ articles[0].url }}">{{ articles[0].title }}</a></h2> <span class="soft">{{ articles[0].script }}, {{ articles[0].date.year }}</span></div>
+</section>
+{{ gallery(articles[1:], SITEURL) }}
+<div class="rows">{{ rows([(words.title, words.content)]) }}</div>
+{% else %}
+{# Order in each project's file says where it goes, from the top. #}
+{% for project in articles | sort(attribute="order") %}
+{% set shots = (project.shots or "") | pairs %}
+<section class="project">
+  <div>
+    <h2><a class="quiet" href="{{ SITEURL }}/{{ project.url }}">{{ project.title }}</a></h2>
+    <div class="text">{{ project.summary }}</div>
+    <p class="buttons"><a class="button outline" href="{{ SITEURL }}/{{ project.url }}">{{ project.button or "More about " ~ project.title }}</a></p>
+  </div>
+  {% if shots %}
+  <div>
+    {% for number, meaning in (project.number or "") | pairs %}<p class="number">{{ number }}</p><p class="soft">{{ meaning }}</p>{% endfor %}
+    <div class="stagger">{% for picture, alt in shots %}<img src="{{ SITEURL }}/images/{{ picture }}" alt="{{ alt }}">{% endfor %}</div>
+    {% if project.shots_note %}<p class="soft note">{{ project.shots_note }}</p>{% endif %}
+  </div>
+  {% endif %}
+</section>
+{% endfor %}
+{% endif %}
+{% endif %}
+{% endblock %}

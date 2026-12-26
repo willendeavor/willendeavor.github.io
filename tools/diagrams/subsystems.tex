@@ -1,0 +1,23 @@
+\documentclass[dvisvgm,tikz,border=8pt]{standalone}
+\usepackage{amsmath}
+% Eight subsystems of the fusion system F of Aut(Alt(6)) at p = 2, one from each class. FusionConstructions draws the same
+% diagram: see section 10 of its EXAMPLES.md, and pictures/aut-alt6.svg there. S is the Sylow 2-subgroup, E is essential,
+% and U is a subgroup of order 2. A line means that a conjugate of the lower one is inside the upper one.
+% Blue and boxed: the subsystems of 2-power index. Each line between two of them is a step of index 2.
+\definecolor{txt}{HTML}{ECEBF5}\definecolor{lin}{HTML}{565A6E}\definecolor{blu}{HTML}{8EA6FF}
+\DeclareMathOperator{\Aut}{Aut}\DeclareMathOperator{\Alt}{Alt}\DeclareMathOperator{\Sym}{Sym}\DeclareMathOperator{\PGL}{PGL}
+\begin{document}
+\begin{tikzpicture}[x=1.95cm,y=1.9cm,every node/.style={text=txt,inner sep=5pt},b/.style={draw=blu,rounded corners=3pt},line width=.8pt]
+\node[b] (F) at (0,2) {$\Aut(\Alt(6))$};
+\node[b] (P) at (-1.55,1) {$\PGL_2(9)$};
+\node[b] (M) at (-.35,1) {$M_{10}$};
+\node[b] (Y) at (.75,1) {$\Sym(6)$};
+\node (S) at (2,1) {$N_F(S)$};
+\node[b] (A) at (-.35,0) {$\Alt(6)$};
+\node (E) at (.95,0) {$N_F(E)$};
+\node (U) at (2,0) {$C_F(U)$};
+\foreach \n in {P,M,Y,S} \draw[lin] (F)--(\n);
+\foreach \n in {P,M,Y} \draw[lin] (\n)--(A);
+\draw[lin] (Y)--(E) (S)--(U);
+\end{tikzpicture}
+\end{document}

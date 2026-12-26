@@ -1,0 +1,31 @@
+{# The gallery, newest first. The stylesheet floats pieces left and right, so this order holds on phones too. #}
+{% macro gallery(pieces, siteurl) %}
+<ul class="gallery">
+  {% for piece in pieces %}
+  <li>
+    <a class="picture" href="{{ siteurl }}/{{ piece.url }}" tabindex="-1" aria-hidden="true"><img src="{{ siteurl }}/images/calligraphy/{{ piece.image }}-thumb.jpg" alt="" loading="lazy"></a>
+    <p class="caption"><a class="quiet" href="{{ siteurl }}/{{ piece.url }}">{{ piece.title }}</a> <span class="soft">{{ piece.script }}, {{ piece.date.year }}</span></p>
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{# A piece across the full width of the page. "Focus" in its file says which part to keep in view. #}
+{% macro banner(piece, siteurl) %}
+<img class="banner" src="{{ siteurl }}/images/calligraphy/{{ piece.image }}.jpg" alt="{{ piece.alt }}"{% if piece.focus %} style="object-position: {{ piece.focus }}"{% endif %}>
+{% endmacro %}
+
+{# Rows with a heading on the left and its text beside it, one for each h2 in the Markdown. #}
+{% macro rows(parts) %}
+{% for heading, body in parts %}
+<section class="row">
+  <h2>{{ heading }}</h2>
+  <div class="text">{{ body }}</div>
+</section>
+{% endfor %}
+{% endmacro %}
+
+{# A maths diagram with its caption. #}
+{% macro diagram(item, siteurl) %}
+<figure class="diagram"><img src="{{ siteurl }}/images/{{ item.picture }}" alt="{{ item.picture_alt }}"><figcaption>{{ item.caption }}</figcaption></figure>
+{% endmacro %}
