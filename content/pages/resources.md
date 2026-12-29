@@ -2,9 +2,11 @@ Title: Resources
 Template: resources
 Picture: resources/alphabets.jpg
 Picture_alt: Two sheets of ruled paper on a cutting mat, each with the small letters a to z written in black Foundational
-Summary: There's lots of guideline resources out there, however I wanted a bulk folder of them so I can print them out once and be done with it. Practising with a lightbox + guideline sheet is painless and quick to start so having all the different nib sizes, orientations, and hands already generated makes it even easier.
+Summary: There's lots of guideline resources out there, however I wanted a bulk folder of them so I can print them out once and be done with it. That's here, along with a generator for making your own. I've also added the books I'd recommend for calligraphy, illumination and their history, and some of my favourite manuscripts with a close look at the writing and illumination in each.
 
 ## All the sheets
+
+Practising with a lightbox + guideline sheet is painless and quick to start so having all the different nib sizes, orientations, and hands already generated makes it even easier.
 
 72 A4 sheets for Italic, Foundational, Textura and Uncial, with nibs from 1 to 5&nbsp;mm in half-millimetre steps. Each one comes in portrait and landscape.
 
