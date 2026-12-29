@@ -37,7 +37,7 @@ The page shows only the year from `Date`, which also sets the order. Some fields
 
 - **Code** (`content/code/`): `Picture` is the main picture, and `Facts: Version = 1.0; Built with = Godot` fills the list beside it. Each `##` heading in the write-up sits to the left of its text. While there's only one project, the Code menu link goes straight to it.
 - **Order** (`content/code/`): where the project goes on the Code page and in the home page's list, with 1 first. Every project needs one.
-- **Shots** (`content/code/`): the pictures beside the project on the Code page, as `file = description; file = description`. Two or three work best. `Button` is the wording of its link, `Shots_note` is a line under the pictures, and `Number: 5,937 = what it counts` puts a large number above them. All are optional.
+- **Shots** (`content/code/`): the pictures beside the project on the Code page, as `file = description; file = description`. Two or three work best. `Button` is the wording of its link, `Shots_note` is a line under the pictures, and `Number: 24 = what it counts` puts a large number above them. All are optional.
 - **Gallery words** (`content/pages/calligraphy-words.md`): `Summary` is the introduction above the pieces, and the text below it is "Why calligraphy?".
 - **Share** (`content/code/`): the picture shown when someone shares a link to the page. It's only needed when `Picture` is an SVG, which link previews can't show.
 - **Home** (`content/pages/home.md`): `Featured` is the file name of the gallery piece at the top of the list. Pick one that isn't the newest, because the newest already fills the width further down.
@@ -58,7 +58,7 @@ The Julia set at the top of the Maths page, and its link preview, come from one 
 python tools\julia.py
 ```
 
-The three maths diagrams, and the ones for Small Fusion Systems (`library.tex` and `subgroups.tex`) and FusionConstructions (`subsystems.tex` and `product-systems.tex`), are typeset with LaTeX from `tools/diagrams/`. To change one, edit its `.tex` file, then run these with its name:
+The three maths diagrams, and the ones for Small Fusion Systems (`subgroups.tex`) and FusionConstructions (`subsystems.tex` and `product-systems.tex`), are typeset with LaTeX from `tools/diagrams/`. To change one, edit its `.tex` file, then run these with its name:
 
 ```powershell
 Set-Location tools\diagrams
@@ -67,6 +67,24 @@ dvisvgm --no-fonts=1 --exact-bbox --optimize=all --precision=3 -o ..\..\content\
 ```
 
 `Picture`, `Picture_alt` and `Caption` in `thesis.md` and `masters.md` say which diagram goes with each. `Preview` is an optional simpler picture for the home page.
+
+## Numbers from the catalogue
+
+The number of fusion systems is never typed in. Each build reads `data/totals.json` from the published catalogue, and `plugins/catalogue_totals.py` does two things with it:
+
+- It fills in these words in any Markdown file: `{catalogue:total}`, `{catalogue:original}`, `{catalogue:later}`, `{catalogue:more-than}` (the total rounded down to a hundred) and `{catalogue:grid}` (a description of the grid picture).
+- It draws the grid picture, `fusion-systems-library.svg`, and its link preview, `fusion-systems-share.png`. These aren't in `content/`.
+
+The live site is rebuilt every day, so new totals appear within a day of publishing the catalogue. To see them sooner, open the Publish workflow under Actions on GitHub and choose Run workflow. GitHub turns the daily run off after 60 days without a change to the repo, and the same page turns it back on.
+
+`plugins/totals.json` is a copy of the last totals read by a preview on this PC. If the catalogue can't be read, a preview uses that copy and gives a warning. The live build stops instead, which leaves the last published version up.
+
+To preview with totals from a file:
+
+```powershell
+$env:CATALOGUE_TOTALS = "plugins/totals.json"
+.venv\Scripts\pelican content
+```
 
 ## Small Fusion Systems tab
 

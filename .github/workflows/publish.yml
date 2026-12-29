@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * *"  # Every day, to pick up new totals from the catalogue
 
 permissions:
   contents: read

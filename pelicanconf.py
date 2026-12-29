@@ -1,5 +1,6 @@
 """Settings for local preview. publishconf.py adds what only the live site needs."""
 
+import os
 import re
 
 SITENAME = "Wilbur Halford"
@@ -54,6 +55,11 @@ def pairs(text):
     """Read a field such as "Version = 0.6.4; Built with = Godot" as a list of pairs."""
     return [tuple(part.strip() for part in item.split("=", 1)) for item in text.split(";") if item.strip()]
 
+
+# The catalogue's numbers, for {catalogue:total} and the grid picture: see plugins/catalogue_totals.py.
+PLUGIN_PATHS = ["plugins"]
+PLUGINS = ["catalogue_totals"]
+CATALOGUE_TOTALS = os.environ.get("CATALOGUE_TOTALS", "https://willendeavor.github.io/fusion-catalogue/data/totals.json")
 
 JINJA_FILTERS = {"sections": sections, "pairs": pairs}
 
