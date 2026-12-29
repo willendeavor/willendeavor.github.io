@@ -1,21 +1,21 @@
 Title: Small Fusion Systems
 Date: 2026-02-08
 Order: 3
-Summary: A catalogue of more than 6,300 saturated fusion systems on small *p*-groups, and the MAGMA package that most of them come from. The package is a refactored and extended version of the one by Chris Parker and Jason Semeraro.
+Summary: A catalogue of more than 7,600 saturated fusion systems on small *p*-groups, and the MAGMA package that most of them come from. The package is a refactored and extended version of the one by Chris Parker and Jason Semeraro.
 Picture: code/fusion-systems-library.svg
-Picture_alt: A grid of how many fusion systems the library has for groups of order p to the n. For p = 2, n runs from 3 to 10, with the most, 500, at n = 7. For p = 3, n runs from 3 to 9, with the most, 1,318, at n = 6. For p = 5, n runs from 3 to 8, with the most, 419, at n = 5. For p = 7, n runs from 3 to 6, with the most, 194, at n = 6.
-Number: 5,937 = fusion systems in the library, counted by the order of the group
-Shots: code/fusion-systems-library.svg = A grid of how many fusion systems the library has for groups of order p to the n. For p = 2, n runs from 3 to 10, with the most, 500, at n = 7. For p = 3, n runs from 3 to 9, with the most, 1,318, at n = 6. For p = 5, n runs from 3 to 8, with the most, 419, at n = 5. For p = 7, n runs from 3 to 6, with the most, 194, at n = 6; code/catalogue-entry.webp = The catalogue's page for fusion system 27.1, on a group of order 27. It lists its properties, such as its two classes of essential subgroups and the finite group it comes from, PSL(3,3); code/fusion-systems-subgroups.svg = A diagram of the subgroups of a group S of order 27. Below S are four subgroups of order 9, with the two essential ones, E1 and E2, boxed. Below those are 13 of order 3: the centre Z and the three others in each of E1 and E2 are blue, and the remaining six are white
+Picture_alt: A grid of how many fusion systems the catalogue has for groups of order p to the n. For p = 2, n runs from 3 to 12, with the most, 500, at n = 7. For p = 3, n runs from 3 to 9, with the most, 1,318, at n = 6. For p = 5, n runs from 3 to 8, with the most, 934, at n = 8. For p = 7, n runs from 3 to 7, with the most, 246, at n = 6.
+Number: 7,676 = fusion systems in the catalogue, counted by the order of the group
+Shots: code/fusion-systems-library.svg = A grid of how many fusion systems the catalogue has for groups of order p to the n. For p = 2, n runs from 3 to 12, with the most, 500, at n = 7. For p = 3, n runs from 3 to 9, with the most, 1,318, at n = 6. For p = 5, n runs from 3 to 8, with the most, 934, at n = 8. For p = 7, n runs from 3 to 7, with the most, 246, at n = 6; code/catalogue-entry.webp = The catalogue's page for fusion system 27.1, on a group of order 27. It lists its properties, such as its two classes of essential subgroups and the finite group it comes from, PSL(3,3); code/fusion-systems-subgroups.svg = A diagram of the subgroups of a group S of order 27. Below S are four subgroups of order 9, with the two essential ones, E1 and E2, boxed. Below those are 13 of order 3: the centre Z and the three others in each of E1 and E2 are blue, and the remaining six are white
 Shots_note: In the middle, the catalogue's page for the fusion system of PSL(3,3) at the prime 3. On the right, the subgroups of the group it's on, which has order 27. The fusion system treats the seven blue ones as the same.
 Button: See the project
 Share: code/fusion-systems-share.png
-Facts: Catalogue = <a href="/fusion-catalogue/">Small Fusion Systems</a>; Library = 5,937 fusion systems, counted here by the order of the group; Package = Version 2.7.6, written for MAGMA, a computer algebra system; Source = <a href="https://github.com/willendeavor/fusion-systems">GitHub</a>, under the MIT licence
+Facts: Catalogue = <a href="/fusion-catalogue/">Small Fusion Systems</a>; Library = 5,937 of the fusion systems, which load in MAGMA; Package = Version 2.7.6, written for MAGMA, a computer algebra system; Source = <a href="https://github.com/willendeavor/fusion-systems">GitHub</a>, under the MIT licence
 
 ## The catalogue
 
 The [catalogue](/fusion-catalogue/) has a page for each fusion system: its essential subgroups, whether it comes from a finite group, and the papers that describe it. You can search and filter them, download the data, or load any of them into GAP. The [Maths page](/maths/) says what fusion systems are.
 
-It covers the 5,937 fusion systems in the library of my MAGMA package and 420 more that were added later. It isn't a classification. For most orders only some of the groups have been searched, and the catalogue says which.
+It covers 7,676 fusion systems: the 5,937 in the library of my MAGMA package, and 1,739 that were added later. It isn't a classification. For most orders only some of the groups have been searched, and the catalogue says which.
 
 ## The library
 
