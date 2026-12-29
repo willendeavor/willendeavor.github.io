@@ -204,6 +204,15 @@ pre { margin: 0; padding: 1.25rem 1.4rem; border-radius: 6px; background: var(--
 .row .text { flex: 3 1 26rem; min-width: 0; }
 .row .text li + li { margin-top: 0.6em; }
 .row .text ul, .plain .text ul { padding-left: 1.2em; }
+/* Resources: each manuscript has its writing beside its illumination, and the list takes the full width */
+.row:has(.manuscripts) > * { flex-basis: 100%; max-width: none; }
+.manuscripts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr)); gap: 3.5rem clamp(2rem, 5vw, 4.5rem); }
+.manuscripts > p { grid-column: 1 / -1; }
+.manuscripts section > * + * { margin-top: 0.9rem; }
+.manuscripts h3 { font-size: clamp(1.55rem, 2.7vw, 2.1rem); }
+.manuscripts h3 + p { margin-top: 0.4rem; color: var(--soft); font-size: 1rem; }
+.manuscripts p:has(img) { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.manuscripts small { display: block; color: var(--soft); font-size: 1rem; line-height: 1.5; }
 
 /* Maths */
 .maths { display: flex; flex-wrap: wrap; align-items: center; gap: 2.5rem 3rem; padding: clamp(2.25rem, 6vw, 5.25rem) var(--side) 0; }
