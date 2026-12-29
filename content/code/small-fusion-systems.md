@@ -56,4 +56,4 @@ Chris Parker and Jason Semeraro wrote [the original package](https://github.com/
 
 ## What comes next
 
-Direct products and other ways to build fusion systems continue in [FusionConstructions](/code/fusion-constructions/), a package for GAP that isn't public yet. Planned features and known problems of the MAGMA package are [listed on GitHub](https://github.com/willendeavor/fusion-systems/issues).
+Direct products and other ways to build fusion systems continue in [FusionConstructions](/code/fusion-constructions/), my package for GAP. Planned features and known problems of the MAGMA package are [listed on GitHub](https://github.com/willendeavor/fusion-systems/issues).

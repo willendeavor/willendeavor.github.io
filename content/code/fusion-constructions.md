@@ -1,14 +1,14 @@
 Title: Fusion<wbr>Constructions
 Date: 2026-12-22
 Order: 4
-Summary: A GAP package that makes new fusion systems from ones you already have. It builds direct products, subsystems, quotients and various constructions from papers. It also allows you to find factors or components of a given fusion system, if possible. It isn't public yet.
+Summary: A GAP package that makes new fusion systems from ones you already have. It builds direct products, subsystems, quotients and various constructions from papers. It also allows you to find factors or components of a given fusion system, if possible. It's free to download from GitHub.
 Picture: code/subsystems.svg
 Picture_alt: A diagram of eight fusion systems. At the top is that of Aut(Alt(6)). Below it are PGL2(9), M10, Sym(6) and the normaliser of S. The first three all contain Alt(6). Sym(6) also contains the normaliser of E, and the normaliser of S contains the centraliser of U. The fusion systems of Aut(Alt(6)), PGL2(9), M10, Sym(6) and Alt(6) are boxed in blue
 Shots: code/subsystems.svg = A diagram of eight fusion systems. At the top is that of Aut(Alt(6)). Below it are PGL2(9), M10, Sym(6) and the normaliser of S. The first three all contain Alt(6). Sym(6) also contains the normaliser of E, and the normaliser of S contains the centraliser of U. The fusion systems of Aut(Alt(6)), PGL2(9), M10, Sym(6) and Alt(6) are boxed in blue; code/product-systems.svg = A diagram of six fusion systems. At the top is A wreath C2. Below it are three of index 2: A times A, which is boxed in blue, and two unnamed ones. All three contain (L times L).2, which contains L times L, also boxed in blue
 Shots_note: On the left, some of the fusion systems inside that of Aut(Alt(6)) at the prime 2. On the right, fusion systems the package finds around a direct product. Only the two in blue are direct products themselves.
 Button: See the package
 Share: code/fusion-systems-share.png
-Facts: Stage = In development, not public yet; Written for = GAP, a free computer algebra system; Builds on = FusionSystems, the GAP package by Chris Parker and Jason Semeraro; Diagram = Subsystems of the fusion system <i>F</i> of Aut(Alt(6)) at the prime 2, redrawn from one the package made. Blue marks those of 2-power index. <i>N</i> is a normaliser and <i>C</i> a centraliser
+Facts: Stage = Version 0.10.0, still in development; Written for = GAP, a free computer algebra system; Builds on = <a href="https://github.com/semeraro3733-glitch/FusionSystems">FusionSystems</a>, the GAP package by Chris Parker and Jason Semeraro; Source = <a href="https://github.com/willendeavor/FusionConstructions">GitHub</a>, under the MIT licence; Diagram = Subsystems of the fusion system <i>F</i> of Aut(Alt(6)) at the prime 2, redrawn from one the package made. Blue marks those of 2-power index. <i>N</i> is a normaliser and <i>C</i> a centraliser
 
 ## What it does
 
@@ -73,9 +73,13 @@ gap> IsIsomorphicFusionSystems( R, GroupFusionSystem( AlternatingGroup( 6 ), 2 )
 true
 ```
 
+## Getting it
+
+The package is [on GitHub](https://github.com/willendeavor/FusionConstructions), with instructions for installing it, a [guide full of small examples](https://github.com/willendeavor/FusionConstructions/blob/main/EXAMPLES.md) and a [manual](https://github.com/willendeavor/FusionConstructions/blob/main/doc/manual.pdf). It needs GAP 4.11 or later, and Parker and Semeraro's FusionSystems.
+
 ## How it's tested
 
-The answers are compared with finite groups, where they can be worked out directly, and with fusion systems from the catalogue. The package comes with a manual and a guide full of small examples, and the examples are run as tests too.
+The answers are compared with finite groups, where they can be worked out directly, and with fusion systems from the catalogue. The examples in the guide and the manual are run as tests too.
 
 ## Use in the catalogue
 
@@ -83,4 +87,4 @@ I wrote the package alongside the [Small Fusion Systems](/code/small-fusion-syst
 
 ## Where it came from
 
-The package extends FusionSystems, the GAP package by Chris Parker and Jason Semeraro, and needs it to run. The first functions for direct products came from my MAGMA package, which is part of [Small Fusion Systems](/code/small-fusion-systems/).
+The package extends [FusionSystems](https://github.com/semeraro3733-glitch/FusionSystems), the GAP package by Chris Parker and Jason Semeraro, and needs it to run. If you use mine, please cite their work too: their repository, and their paper ["Algorithms for fusion systems with applications to *p*-groups of small order"](https://arxiv.org/abs/2003.01600). The first functions for direct products came from my MAGMA package, which is part of [Small Fusion Systems](/code/small-fusion-systems/).
