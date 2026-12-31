@@ -10,6 +10,8 @@
   <h1>{{ page.title }}</h1>
   <div class="lead">{{ page.summary }}</div>
 </section>
+{# The first section in the Markdown leads the page, above the generator #}
+<div class="rows">{{ rows(parts[:1]) }}</div>
 <section class="panel wide">
   <div>
     <h2>Guideline generator</h2>
@@ -39,6 +41,6 @@
   <div id="sheet"></div>
 </section>
 {{ intro }}
-<div class="rows">{{ rows(parts) }}</div>
+<div class="rows">{{ rows(parts[1:]) }}</div>
 <script type="module" src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/js/generator.js"></script>
 {% endblock %}

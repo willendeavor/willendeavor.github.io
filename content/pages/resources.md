@@ -4,6 +4,17 @@ Picture: resources/alphabets.jpg
 Picture_alt: Two sheets of ruled paper on a cutting mat, each with the small letters a to z written in black Foundational
 Summary: There's lots of guideline resources out there, however I wanted a bulk folder of them so I can print them out once and be done with it. That's here, along with a generator for making your own. I've also added the books I'd recommend for calligraphy, illumination and their history, and some of my favourite manuscripts with a close look at the writing and illumination in each.
 
+## Ductus
+
+<div class="ductus" markdown="1">
+
+The order and direction of the strokes for each letter in Foundational and Uncial, with the pen angle, letter height, serifs and some variations. Select a sheet to open it full size.
+
+[![A Foundational alphabet in black ink, with numbered arrows for the strokes and notes on each letter]({static}/images/resources/ductus-foundational-thumb.jpg){width=1200 height=852}]({static}/images/resources/ductus-foundational.jpg)
+[![An Uncial alphabet in black ink, with numbered arrows for the strokes, notes on each letter and variations of A, D, G, R, T and Y]({static}/images/resources/ductus-uncial-thumb.jpg){width=1200 height=850}]({static}/images/resources/ductus-uncial.jpg)
+
+</div>
+
 ## All the sheets
 
 Practising with a lightbox + guideline sheet is painless and quick to start so having all the different nib sizes, orientations, and hands already generated makes it even easier.

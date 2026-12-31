@@ -204,6 +204,11 @@ pre { margin: 0; padding: 1.25rem 1.4rem; border-radius: 6px; background: var(--
 .row .text { flex: 3 1 26rem; min-width: 0; }
 .row .text li + li { margin-top: 0.6em; }
 .row .text ul, .plain .text ul { padding-left: 1.2em; }
+/* Resources: the ductus sheets sit side by side across the full width */
+.row:has(.ductus) > * { flex-basis: 100%; max-width: none; }
+.ductus > p:first-child { max-width: 42.5rem; }
+.ductus p:has(img) { display: grid; margin-top: 1.75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr)); gap: 1.5rem; }
+.ductus img { width: 100%; }
 /* Resources: each manuscript has its writing beside its illumination, and the list takes the full width */
 .row:has(.manuscripts) > * { flex-basis: 100%; max-width: none; }
 .manuscripts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr)); gap: 3.5rem clamp(2rem, 5vw, 4.5rem); }
